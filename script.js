@@ -6,6 +6,42 @@ function toggleDrop(e, a) { e.preventDefault(); e.stopPropagation(); let d = a.p
 document.addEventListener('click', () => document.querySelectorAll('.drop').forEach(d => d.classList.remove('open')));
 const specEn = { "جراحة": "Surgery", "باطنة": "Internal Medicine", "نساء وتوليد": "Obstetrics and Gynecology", "أطفال": "Pediatrics", "عظام": "Orthopedics", "مخ وأعصاب": "Neurology", "نفسية": "Psychiatry", "أخصائي نفسي إكلينيكي": "Clinical Psychology", "أنف وأذن": "ENT", "جلدية": "Dermatology", "تغذية": "Nutrition", "معمل": "Laboratory", "أخرى": "Other" };
 const icons = { "جراحة": "🩺", "باطنة": "💊", "نساء وتوليد": "🤰", "أطفال": "👶", "عظام": "🦴", "مخ وأعصاب": "🧠", "نفسية": "💬", "أخصائي نفسي إكلينيكي": "🧩", "أنف وأذن": "👂", "جلدية": "✨", "تغذية": "🥗", "معمل": "🧪", "أخرى": "🏥" };
+const CLINIC_LOGO = "images/2ad7fed6-0208-42ef-9af3-4d9bd4dfe3d6.jpg";
+const doctorImageMap = [
+  "images/doctor-tarek.png",
+  CLINIC_LOGO,
+  "images/د محمد ابو عيسى.JPG",
+  "images/د اشرف مطاريد (1).JPG",
+  "images/د عمر اسامه.JPG",
+  "images/د احمد بلال.JPG",
+  "images/د محمود صوان.JPG",
+  "images/د مروه العربي.JPG",
+  "images/د منال العطار.JPG",
+  CLINIC_LOGO,
+  "images/د احمد الدمنهوري.JPG",
+  "images/د احمد سراج.JPG",
+  "images/د اسراء زايد.JPG",
+  "images/د مصطفى ابوعلو.JPG",
+  CLINIC_LOGO,
+  "images/د محمد الحاطي.JPG",
+  "images/د سارة باظه.jpg",
+  CLINIC_LOGO,
+  "images/د احمد الكاشف.png",
+  "images/د عماد شاهين.JPG",
+  "images/د احمد عبدالعظيم.JPG",
+  "images/د محمد الجوهري.JPG",
+  "images/د عادل عبدالقادر.JPG",
+  "images/د مارفيل سعد.JPG",
+  "images/د تقى شلبي.JPG",
+  "images/د اسراء ابوالعينين.JPG",
+  "images/د نور ابراهيم.JPG",
+  CLINIC_LOGO,
+  "images/د الاء فراج.JPG",
+  "images/د الهام عبدالعزيز.JPG",
+  "images/د رولا رجب.JPG",
+  "images/د بدرية حبشي.JPG",
+  "images/د لمياء المسيري المعمل.jpg"
+];
 const defaultDoctors = [
   [ "د. طارق شكري أبو علو", "Dr. Tarek Shokry Abu Alou", "جراحة",
     "استشاري أول جراحة المناظير المتقدمة وجراحات السمنة المفرطة. وعضو كلية الجراحين الملكية البريطانية (لندن). الدكتور متخصص في الحالات التالية: إصلاح الفتق بالمنظار (الإربي - السري - الجارسري - الجراحي) مع تجميل السرة بالمنظار. إصلاح فتق الحجاب الحاجز وجراحات ارتجاع المريء بالمنظار. جراحات السمنة المفرطة (تكميم المعدة، تحويل المسار الكلاسيكي، تحويل المسار المصغر). استئصال أورام القولون بالمنظار. استئصال المرارة واستكشاف القنوات المرارية بالمنظار. استئصال الزائدة الدودية بالمنظار. استئصال دوالي الخصية المعلقة بالمنظار، تثبيت الخصية المعلقة بالمنظار.",
@@ -19,9 +55,9 @@ const defaultDoctors = [
   [ "د. تقى شلبي", "Dr. Toqa Shalaby", "أنف وأذن" ], [ "د. إسراء أبو العنين", "Dr. Esraa Abu El Enin", "جلدية" ], [ "د. نور إبراهيم", "Dr. Nour Ibrahim", "أخرى" ], [ "د. خالد الشرنوبي", "Dr. Khaled El Sharnoby", "أخرى" ],
   [ "د. آلاء فراج", "Dr. Alaa Farag", "أخرى" ], [ "د. إلهام عبد العزيز", "Dr. Elham Abdel Aziz", "أخرى" ], [ "د. رولا رجب", "Dr. Rola Ragab", "تغذية" ], [ "د. بدرية الحبشي", "Dr. Badria El Habashy", "أخرى" ],
   [ "د. لمياء أحمد المسيري", "Dr. Lamyaa Ahmed El Mesiry", "معمل", "استشاري الباثولوجيا الإكلينيكية", "Consultant of Clinical Pathology" ]
-].map((d, i) => ({ name: d[ 0 ], nameEn: d[ 1 ], spec: d[ 2 ], specEn: specEn[ d[ 2 ] ], degree: "", degreeEn: "", exp: "", expEn: "", time: "", timeEn: "", title: d[ 3 ] || "", titleEn: d[ 4 ] || "", img: "doctor-photo" + (i + 1) + ".jpg" }));
+].map((d, i) => ({ name: d[ 0 ], nameEn: d[ 1 ], spec: d[ 2 ], specEn: specEn[ d[ 2 ] ], degree: "", degreeEn: "", exp: "", expEn: "", time: "", timeEn: "", title: d[ 3 ] || "", titleEn: d[ 4 ] || "", img: doctorImageMap[ i ] || CLINIC_LOGO }));
 let doctors;
-try { doctors = JSON.parse(localStorage.getItem("talaDoctors2")) || defaultDoctors } catch (e) { doctors = defaultDoctors }
+try { doctors = JSON.parse(localStorage.getItem("talaDoctors3")) || defaultDoctors } catch (e) { doctors = defaultDoctors }
 let specs = [ ...new Set(doctors.map(d => d.spec)) ];
 const dn = d => lang == "ar" ? d.name : d.nameEn;
 const ds = d => lang == "ar" ? d.spec : d.specEn;
@@ -81,7 +117,8 @@ function openPhoto(src) {
 </div>`;
   el("modal").style.display = "block"
 }
-el("placePhotosGrid").innerHTML = Array.from({ length: 23 }, (_, i) => `<img src="tala/${i + 1}.jpg" loading="lazy" onclick="openPhoto(this.src)">`).join("");
+const placePhotoNums = [1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24];
+el("placePhotosGrid").innerHTML = placePhotoNums.map(n => `<img src="images/${n}.jpg" loading="lazy" onclick="openPhoto(this.src)">`).join("");
 el("search").addEventListener("input", function() { let q = this.value.toLowerCase(); show(doctors.filter(d => (d.name + d.spec + d.nameEn + d.specEn).toLowerCase().includes(q))) });
 function book(e, form) {
   e.preventDefault();
@@ -153,30 +190,24 @@ function readDoctor() {
     exp: el("aExp").value, expEn: el("aExpEn").value,
     time: el("aTime").value, timeEn: el("aTimeEn").value,
     title: el("aTitle").value, titleEn: el("aTitleEn").value,
-    img: el("aImg").value || "doctor-photo1.jpg"
+    img: el("aImg").value || CLINIC_LOGO
   }
 }
-function persist(msg) { localStorage.setItem("talaDoctors2", JSON.stringify(doctors)); applyLang(); loadDoctor(); el("adminSaveMsg").textContent = msg }
+function persist(msg) { localStorage.setItem("talaDoctors3", JSON.stringify(doctors)); applyLang(); loadDoctor(); el("adminSaveMsg").textContent = msg }
 function saveDoctor() { doctors[ el("adminSelect").value ] = readDoctor(); persist(lang == "ar" ? "تم حفظ التعديل بنجاح" : "Changes saved successfully") }
 function addDoctor() { doctors.push(readDoctor()); persist(lang == "ar" ? "تمت إضافة الطبيب بنجاح" : "Doctor added successfully"); el("adminSelect").value = doctors.length - 1; loadDoctor() }
 function deleteDoctor() { if (confirm(lang == "ar" ? "هل تريد حذف هذا الطبيب؟" : "Delete this doctor?")) { doctors.splice(el("adminSelect").value, 1); persist(lang == "ar" ? "تم حذف الطبيب" : "Doctor deleted") } }
 function resetDoctors() { doctors = JSON.parse(JSON.stringify(defaultDoctors)); persist(lang == "ar" ? "تمت استعادة البيانات الأصلية" : "Original data restored") }
-let offers = [ "doctor-photo40.jpg", "doctor-photo41.jpg", "doctor-photo42.jpg" ], oi = 0;
-function slide(n) { oi = (oi + n + offers.length) % offers.length; el("offerImg").src = offers[ oi ] }
-setInterval(() => slide(1), 4000);
 if (localStorage.getItem("dark") == "true") document.body.classList.add('dark');
 applyLang();
 
-
-
-
 // ===== سلايدر العروض =====
 const offerImages = [
-  '/tala/22.jpg',
-  '/tala/1.jpg',
-  '/tala/2.jpg',
-  '/tala/12.jpg',
-  '/tala/15.jpg'
+  'images/22.jpg',
+  'images/1.jpg',
+  'images/2.jpg',
+  'images/12.jpg',
+  'images/15.jpg'
 ];
 let offerIndex = 0;
 const offerImg = document.getElementById('offerImg');
